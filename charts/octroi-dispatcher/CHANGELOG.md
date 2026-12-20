@@ -4,6 +4,10 @@
 
 First release under this name.
 
+- `persistence.enabled: true` switches the `Deployment` to the `Recreate` strategy. A rolling
+  update could schedule the new pod on another node, where it waited forever for the
+  `ReadWriteOnce` volume still attached to the old pod.
+
 - Every variable the chart sets is `OCTROI_*` (`OCTROI_DISPATCHER_CORE_URL`,
   `OCTROI_DISPATCHER_ENROLMENT_TOKEN`, `OCTROI_SCOPE_*`, `OCTROI_TAGS`,
   `OCTROI_MAX_AUTO_APPROVED_RISK`, `OCTROI_LIMITS_*`, `OCTROI_DISPATCHER_DATA_DIR`). The

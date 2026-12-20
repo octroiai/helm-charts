@@ -15,6 +15,12 @@ metadata:
     {{- include "octroi-common.labels" . | nindent 4 }}
 spec:
   replicas: {{ .Values.replicaCount }}
+  {{- if .Values.persistence.enabled }}
+  # A ReadWriteOnce volume attaches to one node at a time: a rolling update would schedule the
+  # new pod elsewhere, where it waits for the volume forever while the old pod keeps it.
+  strategy:
+    type: Recreate
+  {{- end }}
   selector:
     matchLabels:
       {{- include "octroi-common.selectorLabels" . | nindent 6 }}

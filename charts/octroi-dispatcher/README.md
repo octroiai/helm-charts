@@ -135,7 +135,9 @@ namespace than this release's own (that namespace must already exist).
 pod deletion/rescheduling without it, and the dispatcher just re-enrols with a fresh `djn_`
 token on next start (harmless, but noisy, and needs a fresh token minted each time). Set
 `persistence.enabled: true` (a `PersistentVolumeClaim`) for a single-replica deployment
-expected to survive restarts without re-enrolling.
+expected to survive restarts without re-enrolling. With persistence the `Deployment` uses the
+`Recreate` strategy: the old pod releases the `ReadWriteOnce` volume before the new one starts,
+so an upgrade has a short gap but never waits on a volume held by another node.
 
 `replicaCount` is safe to scale beyond 1 — each replica enrols
 independently on its own first boot and is granted its own `svc-dispatcher-<team>-<n>`

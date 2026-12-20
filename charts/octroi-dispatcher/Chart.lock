@@ -1,6 +1,6 @@
 dependencies:
 - name: octroi-common
   repository: file://../octroi-common
-  version: 0.3.14
-digest: sha256:396bd273fe4fe45d88de12567bcdf830b18a902cea910976cd2f189210ab7d92
-generated: "2026-11-12T14:12:03.709790745Z"
+  version: 0.3.15
+digest: sha256:e67e15362a444932e9c4418026f2875d26eb48f1234c39e69b9ff5e3a5e8ad08
+generated: "2026-12-20T21:41:09.088598673Z"
