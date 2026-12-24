@@ -8,6 +8,11 @@ First release under this name.
   update could schedule the new pod on another node, where it waited forever for the
   `ReadWriteOnce` volume still attached to the old pod.
 
+- **Action needed if your Actions call the cluster's API with the namespace's default account.** A
+  job no longer finds a service account token, unless you name an account for the jobs with
+  `OCTROI_DISPATCHER_KUBERNETES_SERVICEACCOUNTNAME`. Jobs also run under the runtime's default
+  seccomp profile.
+
 - Every variable the chart sets is `OCTROI_*` (`OCTROI_DISPATCHER_CORE_URL`,
   `OCTROI_DISPATCHER_ENROLMENT_TOKEN`, `OCTROI_SCOPE_*`, `OCTROI_TAGS`,
   `OCTROI_MAX_AUTO_APPROVED_RISK`, `OCTROI_LIMITS_*`, `OCTROI_DISPATCHER_DATA_DIR`). The
